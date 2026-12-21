@@ -33,8 +33,8 @@ violation of the TOML 1.0 specification is an error, never a silent recovery.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", .upToNextMinor(from: "0.1.2")),
-    .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.9.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-TOML.git", from: "1.0.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -44,8 +44,8 @@ targets: [
 ]
 ```
 
-The package is pre-1.0: a minor release may change the public API, so depend on it with
-`.upToNextMinor(from:)`. Version 1.0 is planned. List Swift-JSON yourself when your target
+The public API is stable from 1.0.0 and follows Semantic Versioning: only a major release
+may change it. List Swift-JSON yourself when your target
 imports `JSON`; SwiftPM only lets a target use products of packages it declares.
 
 | Requirement | Supported |
@@ -54,7 +54,7 @@ imports `JSON`; SwiftPM only lets a target use products of packages it declares.
 | Apple platforms | macOS 15, iOS 18 and later (the same floors as Swift-JSON); iOS is built in CI |
 | Linux | x86_64 and arm64 |
 | WebAssembly | `wasm32-unknown-wasip1` with the matching Swift.org WASM SDK |
-| Dependencies | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) 1.9.0..<2.0.0 (tested with 1.9.0, 1.10.0, 1.11.0 and 1.12.1) |
+| Dependencies | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) 2.0.0..<3.0.0 (tested with 2.0.0) |
 
 ## Usage
 
